@@ -1,0 +1,41 @@
+<h2>Suggest an Anime</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate style="max-width:520px;">
+  <label style="display:block; margin:.5rem 0;">
+    Name
+    <input formControlName="name" style="width:100%; padding:.5rem;" />
+    <span *ngIf="submitted && form.controls.name.invalid" style="color:#c00;">Required</span>
+  </label>
+
+  <label style="display:block; margin:.5rem 0;">
+    Email
+    <input formControlName="email" style="width:100%; padding:.5rem;" />
+    <span *ngIf="submitted && form.controls.email.errors?.['required']" style="color:#c00;">Required</span>
+    <span *ngIf="submitted && form.controls.email.errors?.['email']" style="color:#c00;">Invalid email</span>
+  </label>
+
+  <label style="display:block; margin:.5rem 0;">
+    Anime Title
+    <input formControlName="animeTitle" style="width:100%; padding:.5rem;" />
+    <span *ngIf="submitted && form.controls.animeTitle.invalid" style="color:#c00;">Required</span>
+  </label>
+
+  <label style="display:block; margin:.5rem 0;">
+    Reason
+    <textarea rows="3" formControlName="reason" style="width:100%; padding:.5rem;"></textarea>
+    <span *ngIf="submitted && form.controls.reason.errors?.['required']" style="color:#c00;">Required</span>
+    <span *ngIf="submitted && form.controls.reason.errors?.['minlength']" style="color:#c00;">Min 10 characters</span>
+  </label>
+
+  <button type="submit" style="padding:.5rem 1rem;">Submit</button>
+  <p *ngIf="success" aria-live="polite" style="color:#070;">Thanks! Saved locally.</p>
+</form>
+
+<div *ngIf="submissions.length">
+  <h3>Saved Suggestions</h3>
+  <ul>
+    <li *ngFor="let s of submissions">
+      <strong>{{ s.animeTitle }}</strong> — by {{ s.name }} ({{ s.email }})
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,22 @@
+<h2>Top Anime</h2>
+
+<p *ngIf="errorMsg" style="color:#c00">{{ errorMsg }}</p>
+
+<div *ngIf="anime$ | async as list; else loading">
+  <div *ngIf="list.length; else empty">
+    <div *ngFor="let a of list" style="margin:.5rem 0; border:1px solid #ddd; padding:.5rem; border-radius:.5rem;">
+      <div style="display:flex; gap:.75rem; align-items:flex-start;">
+        <img [src]="a.images?.jpg?.image_url" [alt]="a.title" style="width:96px; height:136px; object-fit:cover; border-radius:.4rem;" />
+        <div>
+          <h3 style="margin:.2rem 0 .25rem 0;">{{ a.title }}</h3>
+          <p style="margin:0; opacity:.8;">
+            {{ a.type || '—' }} • Ep {{ a.episodes || '?' }} • Score {{ a.score || '—' }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading><p>Loading…</p></ng-template>
+<ng-template #empty><p>No data.</p></ng-template>
